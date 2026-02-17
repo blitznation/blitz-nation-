@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KlikJasa Digital — Order Cepat, Hasil Tepat</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --main:#4f46e5;
+  --accent:#22c55e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:linear-gradient(135deg,#4f46e5,#06b6d4);
+  color:white;
+}
+
+/* LAYOUT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:32px 16px 60px;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  margin-bottom:42px;
+}
+.hero h1{
+  font-size:clamp(1.9rem, 5vw, 2.6rem);
+  line-height:1.25;
+  margin-bottom:12px;
+}
+.hero span{
+  color:var(--accent);
+}
+.hero p{
+  font-size:clamp(.95rem, 3.5vw, 1.05rem);
+  opacity:.95;
+  margin-bottom:22px;
+}
+
+/* BUTTON */
+.btn{
+  background:var(--accent);
+  color:white;
+  padding:14px 26px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+.btn:hover{
+  background:#16a34a;
+  transform:translateY(-2px);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  margin-bottom:36px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.14);
+  padding:22px;
+  border-radius:18px;
+  backdrop-filter:blur(10px);
+  animation:fadeIn .9s ease;
+}
+.card h3{
+  margin-top:0;
+  margin-bottom:6px;
+}
+.card p{
+  font-size:.95rem;
+  opacity:.95;
+}
+
+/* FORM */
+input,select{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  margin-bottom:14px;
+  font-family:Poppins;
+  font-size:15px;
+}
+
+/* QRIS */
+.qris{
+  text-align:center;
+}
+.qris img{
+  width:220px;
+  max-width:80%;
+  border-radius:16px;
+  margin-top:12px;
+}
+
+/* TRUST */
+ul{
+  padding-left:18px;
+  margin:0;
+}
+li{
+  margin-bottom:6px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  opacity:.8;
+  margin-top:50px;
+  font-size:13px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* DESKTOP IMPROVEMENT */
+@media(min-width:768px){
+  .container{
+    padding:60px 24px 80px;
+  }
+  .card{
+    padding:26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+<section class="hero">
+  <h1>💻 KlikJasa <span>Digital</span></h1>
+  <p>Order cepat • Harga jelas • Hasil profesional</p>
+  <button class="btn" onclick="scrollToOrder()">Pesan Sekarang</button>
+</section>
+
+<!-- LAYANAN -->
+<section class="grid">
+  <div class="card">
+    <h3>🎨 Desain Poster</h3>
+    <p><b>Mulai Rp50.000</b></p>
+    <p>Cocok untuk promosi, event, dan UMKM</p>
+  </div>
+
+  <div class="card">
+    <h3>🌐 Landing Page</h3>
+    <p><b>Mulai Rp150.000</b></p>
+    <p>Website 1 halaman, cepat & responsif</p>
+  </div>
+
+  <div class="card">
+    <h3>📄 CV Profesional</h3>
+    <p><b>Mulai Rp50.000</b></p>
+    <p>HRD friendly & ATS ready</p>
+  </div>
+</section>
+
+<!-- FORM ORDER -->
+<section class="card" id="order">
+  <h2>📝 Form Order</h2>
+
+  <select id="service">
+    <option>Desain Poster — Rp50.000</option>
+    <option>Feed Instagram — Rp75.000</option>
+    <option>Landing Page — Rp150.000</option>
+    <option>Edit Foto AI — Rp30.000</option>
+    <option>CV Profesional — Rp50.000</option>
+  </select>
+
+  <input id="nama" placeholder="Nama kamu">
+  <input id="wa" placeholder="Nomor WhatsApp">
+
+  <button class="btn" onclick="orderNow()">Kirim Order</button>
+</section>
+
+<!-- QRIS -->
+<section class="card qris">
+  <h2>💳 Pembayaran QRIS</h2>
+  <p>DANA • OVO • Gopay • ShopeePay</p>
+  <img src="qris.png" alt="QRIS Pembayaran">
+</section>
+
+<!-- TRUST -->
+<section class="card">
+  <h2>⭐ Kenapa Pilih KlikJasa?</h2>
+  <ul>
+    <li>Harga transparan</li>
+    <li>Proses cepat</li>
+    <li>Revisi terbatas & jelas</li>
+    <li>Support ramah</li>
+  </ul>
+</section>
+
+<footer>
+© 2026 KlikJasa Digital • All Rights Reserved
+</footer>
+
+</div>
+
+<script>
+function scrollToOrder(){
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function orderNow(){
+  let s=document.getElementById("service").value;
+  let n=document.getElementById("nama").value;
+  let w=document.getElementById("wa").value;
+
+  if(!n || !w){
+    alert("Lengkapi data dulu ya 🙂");
+    return;
+  }
+
+  window.open("https://forms.gle/gKY1ydacJSy3tZiUA","_blank");
+
+  let text=`Halo, saya ${n}%0ASaya mau pesan:%0A${s}%0ANo WA: ${w}`;
+  window.open(`https://wa.me/6282311800152?text=${text}`,"_blank");
+}
+</script>
+
+</body>
+</html>
